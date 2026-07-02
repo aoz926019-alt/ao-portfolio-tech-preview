@@ -41,7 +41,7 @@ export default function About() {
               <p className="mt-6 max-w-[640px] text-[19px] leading-relaxed text-ink-dim">
                 我是{profile.name},澳门大学环球商业管理专业本科生
                 <span className="text-ink">(GPA 3.66,专业排名第一)</span>
-                ,目前在比利时鲁汶大学交换。我的方法是数据先行:用 SQL、R、Power
+                ,并完成了在比利时鲁汶大学的交换学期。我的方法是数据先行:用 SQL、R、Power
                 BI、SPSS 把杂乱的数据变成可读的结论,再用生成式 AI
                 把想法快速做成能用的看板、工具和 Web 应用。
               </p>
