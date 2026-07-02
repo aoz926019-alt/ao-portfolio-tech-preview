@@ -1,6 +1,9 @@
 // Single source of truth for site copy — ported from the live portfolio's content.js.
 
-import moodspendImg from "../assets/projects/moodspend.webp";
+import moodspendHome from "../assets/projects/moodspend/screen-home.webp";
+import moodspendStats from "../assets/projects/moodspend/screen-stats.webp";
+import moodspendInsight from "../assets/projects/moodspend/screen-insight.webp";
+import moodspendJournal from "../assets/projects/moodspend/screen-journal.webp";
 import supplyChainImg from "../assets/projects/supply-chain.webp";
 import immigrationImg from "../assets/projects/immigration.webp";
 import aiPingAnTongImg from "../assets/projects/ai-pingantong.webp";
@@ -79,8 +82,12 @@ export const projects = [
     role: "Founder / Product",
     desc: "情绪 × 消费洞察的 PWA。内嵌 AI 助手「小月亮」,把每一笔消费和当下的情绪关联起来,自动生成消费画像、心情日记与个性化洞察对话。从用户访谈、PRD 到高保真原型全程主导。",
     tags: ["PWA", "AI Assistant", "Product / PRD", "情绪分析"],
-    image: moodspendImg,
-    fit: "cover",
+    images: [
+      { src: moodspendHome, label: "首页 · 今日" },
+      { src: moodspendStats, label: "数据统计" },
+      { src: moodspendInsight, label: "小月亮 · 洞察" },
+      { src: moodspendJournal, label: "心情日记" },
+    ],
   },
   {
     no: "02",

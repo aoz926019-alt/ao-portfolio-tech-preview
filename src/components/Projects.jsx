@@ -30,21 +30,49 @@ export default function Projects() {
                 i === 0 ? "lg:col-span-2" : ""
               }`}
             >
-              <div className="relative aspect-[16/9] overflow-hidden border-b border-line-soft bg-surface-2">
-                <img
-                  src={p.image}
-                  alt={p.title}
-                  loading="lazy"
-                  className={`h-full w-full transition-transform duration-700 ${
-                    p.fit === "contain"
-                      ? "object-contain p-6"
-                      : "object-cover object-top group-hover:scale-[1.03]"
-                  }`}
-                />
-                <div className="absolute left-5 top-5 font-mono text-[12px] uppercase tracking-[0.1em] text-ink-faint">
-                  {p.no} / {String(projects.length).padStart(2, "0")}
+              {p.images ? (
+                <div className="relative border-b border-line-soft bg-surface-2 p-6">
+                  <div className="absolute left-5 top-5 z-10 font-mono text-[12px] uppercase tracking-[0.1em] text-ink-faint">
+                    {p.no} / {String(projects.length).padStart(2, "0")}
+                  </div>
+                  <div className="grid grid-cols-2 gap-4 pt-8 sm:grid-cols-4">
+                    {p.images.map((shot) => (
+                      <div
+                        key={shot.label}
+                        className="group/shot relative aspect-[9/17] overflow-hidden rounded-2xl border border-line-soft bg-void"
+                      >
+                        <img
+                          src={shot.src}
+                          alt={`${p.title} — ${shot.label}`}
+                          loading="lazy"
+                          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover/shot:scale-[1.04]"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-void/90 to-transparent p-3 pt-8">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-ink-dim">
+                            {shot.label}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              ) : (
+                <div className="relative aspect-[16/9] overflow-hidden border-b border-line-soft bg-surface-2">
+                  <img
+                    src={p.image}
+                    alt={p.title}
+                    loading="lazy"
+                    className={`h-full w-full transition-transform duration-700 ${
+                      p.fit === "contain"
+                        ? "object-contain p-6"
+                        : "object-cover object-top group-hover:scale-[1.03]"
+                    }`}
+                  />
+                  <div className="absolute left-5 top-5 font-mono text-[12px] uppercase tracking-[0.1em] text-ink-faint">
+                    {p.no} / {String(projects.length).padStart(2, "0")}
+                  </div>
+                </div>
+              )}
 
               <div className="p-8 lg:p-10">
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
